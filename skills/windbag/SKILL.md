@@ -18,8 +18,8 @@ request, review the docs and code comments in the diff, the pull request body, r
 issues, and the branch's commit messages. When nothing is named, use the current branch against
 its base.
 
-Split the scope into small batches and spawn one `sonic` subagent per batch, in parallel. Sonic
-runs on a small model that loses track of the catalogue as its input grows, so size each batch by
+Split the scope into small batches and spawn one subagent per batch using the `Redactor` profile,
+in parallel. Larger inputs make the subagent lose track of the catalogue, so size each batch by
 what it reads: about 100 lines of prose, from files of about 1,000 lines in total. A big file with
 few comments still fills the context, so split it into batches by line range. Keep each kind of
 prose in its own batches: comments and docs, the pull request and issue bodies, and commit
