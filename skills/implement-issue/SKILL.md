@@ -42,10 +42,11 @@ until no findings remain that warrant changes or the round limit is reached.
 
 Then open a clear, concise, reviewable pull request with a `Closes: #<N>` trailer. Briefly explain
 any declined or unresolved findings and their technical rationale in the pull request description.
-See the pull request through until it is merged. After every push, check CI and fix any failures
-your changes caused. If three consecutive pushes don't turn CI green, stop and report it as a
-blocker. Leave pre-existing and environmental failures alone, and never make CI pass by weakening
-or deleting a test.
+Subscribe to the change request once the pull request is open to receive CI, comment, review, and
+closure updates instead of polling, and see the pull request through until it is merged. After
+every push, check CI and fix any failures your changes caused. If three consecutive pushes don't
+turn CI green, stop and report it as a blocker. Leave pre-existing and environmental failures
+alone, and never make CI pass by weakening or deleting a test.
 
 Address every review or comment on the pull request with the `address-pr-reviews` skill. Run the
 relevant tests, linters, and formatters locally before each push, and get CI green again.
