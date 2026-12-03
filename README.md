@@ -30,6 +30,16 @@ This will install all skills and make them available to your AI agent.
 | [windbag](./skills/windbag/) | Cut verbose comments, docs, pull request and issue bodies, and commit messages during review so readers read them to the end |
 | [writing-skills](./skills/writing-skills/) | Write or edit skills and other instructions meant for agents to follow |
 
+## Agent profiles
+
+Some skills delegate work to subagents with named agent profiles. Configure these profiles before
+using the skills that depend on them:
+
+| Profile | Purpose | Used by |
+| --- | --- | --- |
+| `Redactor` | Edit, compile, or prepare written text for publication | [windbag](./skills/windbag/) |
+| `Reviewer` | Conduct code review sessions | [code-review](./skills/code-review/), and indirectly [implement-issue](./skills/implement-issue/) and [review-pr](./skills/review-pr/) |
+
 ## Review workflow
 
 `code-review` returns actionable findings without publishing them. Each axis summary stays under
