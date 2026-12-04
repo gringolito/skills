@@ -20,7 +20,7 @@ its base.
 
 Split the scope into small batches and spawn one subagent per batch using the `Redactor` profile,
 in parallel. Larger inputs make the subagent lose track of the catalogue, so size each batch by
-what it reads: about 100 lines of prose, from files of about 1,000 lines in total. A big file with
+what it reads: about 500 lines of prose, from files of about 3,000 lines in total. A big file with
 few comments still fills the context, so split it into batches by line range. Keep each kind of
 prose in its own batches: comments and docs, the pull request and issue bodies, and commit
 messages. Keep every comment, paragraph, and section whole within one batch, since its reader
