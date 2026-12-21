@@ -9,6 +9,7 @@
         "capture-ui-evidence",
         "code-review",
         "craft-pr",
+        "implement",
         "implement-issue",
         "implement-spec",
         "review-pr",

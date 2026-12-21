@@ -23,6 +23,7 @@ This will install all skills and make them available to your AI agent.
 | [capture-ui-evidence](./skills/capture-ui-evidence/) | Show reviewers UI changes with screenshots or recordings attached to the pull request or review reply |
 | [code-review](./skills/code-review/) | Review a change against the project's standards and spec, check that its tests would catch regressions, and return the findings |
 | [craft-pr](./skills/craft-pr/) | Craft the current work into a clean, reviewable pull request without changing its behavior |
+| [implement](./skills/implement/) | Take an agreed change or chosen prototype through TDD, review, and PR follow-up without a GitHub issue |
 | [implement-issue](./skills/implement-issue/) | Take a single issue through implementation, PR, CI, and code review until the PR is merged |
 | [implement-spec](./skills/implement-spec/) | Implement every sub-issue of a specification by running `implement-issue` on each in dependency order |
 | [review-pr](./skills/review-pr/) | Review a pull request with `code-review` and post the findings on it as a review |
@@ -39,7 +40,7 @@ using the skills that depend on them:
 | Profile | Purpose | Used by |
 | --- | --- | --- |
 | `Redactor` | Edit, compile, or prepare written text for publication | [windbag](./skills/windbag/) |
-| `Reviewer` | Conduct code review sessions | [code-review](./skills/code-review/), and indirectly [implement-issue](./skills/implement-issue/) and [review-pr](./skills/review-pr/) |
+| `Reviewer` | Conduct code review sessions | [code-review](./skills/code-review/), and indirectly [implement](./skills/implement/), [implement-issue](./skills/implement-issue/) and [review-pr](./skills/review-pr/) |
 
 ## Review workflow
 
@@ -47,9 +48,13 @@ using the skills that depend on them:
 200 words; finding details retain the evidence needed to act on them. `review-pr` publishes those
 findings as a comment-only pull request review.
 
-Before opening a pull request, `implement-issue` reviews the complete implementation, including
-committed branch work and staged, unstaged, or untracked implementation files. It fixes agreed
-findings and explains declined findings with brief technical reasons in the pull request description.
+Use `implement` for a request like “Implement the compact version we just tried.” The chosen
+version sets the expected appearance and behavior. For a GitHub issue, `implement-issue` selects
+and claims the issue, then calls `implement` with its requirements and closing link.
+
+Both paths use TDD and review the full change before opening a pull request. The agent fixes
+valid findings, explains declined or unresolved ones in the PR, and watches CI and review
+comments until merge. Merging requires your explicit consent.
 
 ## License
 
