@@ -21,5 +21,7 @@ Self-assign the issue before starting, so no one else picks it up.
 
 Read all issue comments and any parent discussion needed to understand the requirements.
 Run `implement` with the selected issue, its acceptance criteria, and that context as the spec.
-Pass `Closes: #<N>` as the pull request trailer, using the selected issue's number. Report any
-blocker back to the caller.
+Pass `Closes: #<N>` as the pull request trailer, using the selected issue's number.
+
+Work without pausing for user sign-off. When the issue and its context leave a decision open, stop
+and report it to the caller as a blocker instead of asking. Report any other blocker the same way.

@@ -25,10 +25,14 @@ Run the relevant tests, linters, and formatters locally before each review round
 Before opening the pull request, give `code-review` the spec and the complete implementation,
 including branch commits and staged, unstaged, and untracked implementation files.
 
-Evaluate each finding on its merits. Make the smallest changes that address valid findings.
-Review the changes since the last round and any outstanding findings until only nits remain or
-you reach three rounds. Extend the limit to five only for unresolved findings about security,
-permissions, authentication, or data loss.
+Evaluate each finding on its merits. Make the smallest changes necessary to address valid concerns,
+avoid scope creep, and push back on findings that you disagree with.
+
+Allow up to three review rounds. The first reviews the complete implementation; subsequent rounds
+focus on changes made since the previous review and any outstanding findings. Extend the limit to
+five rounds only when unresolved findings involve security, permissions, authentication, or data
+loss. You may stop the reviews early when only nits or no actionable findings remain. Continue
+until no findings remain that warrant changes or the round limit is reached.
 
 Use `craft-pr` to open or update the pull request. Briefly explain the technical reasons for
 any declined or unresolved findings. Work directly from the spec without creating or assigning
