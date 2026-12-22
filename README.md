@@ -56,6 +56,11 @@ Both paths use TDD and review the full change before opening a pull request. The
 valid findings, explains declined or unresolved ones in the PR, and watches CI and review
 comments until merge. Merging requires your explicit consent.
 
+Use `ui-feedback-loop` while you are still deciding how the UI should look, including partway
+through `implement`. It keeps quick experiments local and holds off tests, pull request updates,
+and the CI runs they trigger until you approve a version. `implement` treats each change you
+request as production-ready work: it runs the checks and updates the pull request every time.
+
 ## License
 
 [MIT](./LICENSE)
